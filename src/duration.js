@@ -1,0 +1,38 @@
+const UNIT_SECONDS = { h: 3600, m: 60, s: 1 };
+const UNITS = ['h', 'm', 's'];
+
+/**
+ * Parse a duration such as "1h30m" into a number of seconds.
+ * Units are h, m and s. Each may appear once, in that order.
+ */
+export function parseDuration(text) {
+  if (typeof text !== 'string') {
+    throw new TypeError('a duration must be a string');
+  }
+  const match = /^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/.exec(text);
+  if (text === '' || !match) {
+    throw new RangeError(`not a duration: "${text}"`);
+  }
+  const [, h = '0', m = '0', s = '0'] = match;
+  return Number(h) * UNIT_SECONDS.h + Number(m) * UNIT_SECONDS.m + Number(s) * UNIT_SECONDS.s;
+}
+
+/**
+ * Format a number of seconds as a duration such as "1h30m".
+ * Units that are zero are left out.
+ */
+export function formatDuration(seconds) {
+  if (!Number.isInteger(seconds) || seconds < 0) {
+    throw new RangeError('seconds must be a whole number, zero or more');
+  }
+  let rest = seconds;
+  let out = '';
+  for (const unit of UNITS) {
+    const count = Math.floor(rest / UNIT_SECONDS[unit]);
+    if (count > 0) {
+      out += `${count}${unit}`;
+      rest -= count * UNIT_SECONDS[unit];
+    }
+  }
+  return out;
+}

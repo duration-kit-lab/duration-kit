@@ -1,0 +1,26 @@
+name: auto-merge
+
+# Off unless the repository variable AUTO_MERGE is set to "on".
+# When on, GitHub merges a pull request by itself once the required checks pass.
+# It only acts on pull requests whose branch is in this repository, never on forks.
+
+on:
+  pull_request:
+    types: [opened, reopened, ready_for_review]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  enable:
+    if: >-
+      vars.AUTO_MERGE == 'on'
+      && github.event.pull_request.draft == false
+      && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh pr merge --auto --squash "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ github.token }}

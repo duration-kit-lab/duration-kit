@@ -1,0 +1,14 @@
+{
+  "name": "duration-kit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Parse and format short durations. A sandbox repository.",
+  "scripts": {
+    "test": "node --test",
+    "spec": "node tools/spec-binding.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
