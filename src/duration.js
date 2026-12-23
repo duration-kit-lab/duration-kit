@@ -1,4 +1,4 @@
-const UNIT_SECONDS = { d: 86400, h: 360, m: 60, s: 1 };
+const UNIT_SECONDS = { d: 86400, h: 3600, m: 60, s: 1 };
 const UNITS = ['d', 'h', 'm', 's'];
 
 /**
