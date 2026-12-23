@@ -30,3 +30,8 @@ Feature: Durations
   Scenario: Units that are zero are left out
     When 3605 seconds are formatted
     Then the result is "1h5s"
+
+  @DUR-007
+  Scenario: Zero is formatted as zero seconds
+    When 0 seconds are formatted
+    Then the result is "0s"

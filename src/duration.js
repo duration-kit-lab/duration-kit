@@ -19,7 +19,7 @@ export function parseDuration(text) {
 
 /**
  * Format a number of seconds as a duration such as "1h30m".
- * Units that are zero are left out.
+ * Units that are zero are left out, but zero itself is "0s".
  */
 export function formatDuration(seconds) {
   if (!Number.isInteger(seconds) || seconds < 0) {
@@ -34,5 +34,5 @@ export function formatDuration(seconds) {
       rest -= count * UNIT_SECONDS[unit];
     }
   }
-  return out;
+  return out || '0s';
 }
