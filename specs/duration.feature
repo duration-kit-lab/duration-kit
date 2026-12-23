@@ -1,5 +1,5 @@
 Feature: Durations
-  A duration is written with the units h, m and s, such as "1h30m".
+  A duration is written with the units d, h, m and s, such as "1h30m".
 
   @DUR-001
   Scenario: Parse hours and minutes
@@ -12,7 +12,7 @@ Feature: Durations
     Then the result is 45 seconds
 
   @DUR-003
-  Scenario: Units must come in the order h, m, s
+  Scenario: Units must come in the order d, h, m, s
     When "30m1h" is parsed
     Then it is rejected as not a duration
 
@@ -35,3 +35,28 @@ Feature: Durations
   Scenario: Zero is formatted as zero seconds
     When 0 seconds are formatted
     Then the result is "0s"
+
+  @DUR-008
+  Scenario: A day is 24 hours
+    When "2d" is parsed
+    Then the result is 172800 seconds
+
+  @DUR-009
+  Scenario: Parse days and hours
+    When "1d2h" is parsed
+    Then the result is 93600 seconds
+
+  @DUR-010
+  Scenario: Days must come before hours
+    When "2h1d" is parsed
+    Then it is rejected as not a duration
+
+  @DUR-011
+  Scenario: Format days and hours
+    When 93600 seconds are formatted
+    Then the result is "1d2h"
+
+  @DUR-012
+  Scenario: Format a whole day
+    When 86400 seconds are formatted
+    Then the result is "1d"

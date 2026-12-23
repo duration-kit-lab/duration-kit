@@ -36,3 +36,28 @@ test('leaves out units that are zero', () => {
 test('formats zero as zero seconds', () => {
   assert.equal(formatDuration(0), '0s');
 });
+
+// spec: DUR-008
+test('parses a day as 24 hours', () => {
+  assert.equal(parseDuration('2d'), 172800);
+});
+
+// spec: DUR-009
+test('parses days and hours into seconds', () => {
+  assert.equal(parseDuration('1d2h'), 93600);
+});
+
+// spec: DUR-010
+test('rejects days that come after hours', () => {
+  assert.throws(() => parseDuration('2h1d'), RangeError);
+});
+
+// spec: DUR-011
+test('formats seconds as days and hours', () => {
+  assert.equal(formatDuration(93600), '1d2h');
+});
+
+// spec: DUR-012
+test('formats 24 hours as one day', () => {
+  assert.equal(formatDuration(86400), '1d');
+});
