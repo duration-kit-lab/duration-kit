@@ -61,3 +61,18 @@ test('formats seconds as days and hours', () => {
 test('formats 24 hours as one day', () => {
   assert.equal(formatDuration(86400), '1d');
 });
+
+// spec: DUR-013
+test('parses upper-case units', () => {
+  assert.equal(parseDuration('1H30M'), 5400);
+});
+
+// spec: DUR-014
+test('parses mixed-case units', () => {
+  assert.equal(parseDuration('1h30M'), 5400);
+});
+
+// spec: DUR-015
+test('parses every unit in upper case', () => {
+  assert.equal(parseDuration('1D2H3M4S'), 93784);
+});

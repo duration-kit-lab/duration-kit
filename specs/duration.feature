@@ -60,3 +60,18 @@ Feature: Durations
   Scenario: Format a whole day
     When 86400 seconds are formatted
     Then the result is "1d"
+
+  @DUR-013
+  Scenario: Parse upper-case units
+    When "1H30M" is parsed
+    Then the result is 5400 seconds
+
+  @DUR-014
+  Scenario: Parse mixed-case units
+    When "1h30M" is parsed
+    Then the result is 5400 seconds
+
+  @DUR-015
+  Scenario: Every unit is accepted in upper case
+    When "1D2H3M4S" is parsed
+    Then the result is 93784 seconds

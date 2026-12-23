@@ -3,13 +3,13 @@ const UNITS = ['d', 'h', 'm', 's'];
 
 /**
  * Parse a duration such as "1h30m" into a number of seconds.
- * Units are d, h, m and s. Each may appear once, in that order.
+ * Units are d, h, m and s, in either case. Each may appear once, in that order.
  */
 export function parseDuration(text) {
   if (typeof text !== 'string') {
     throw new TypeError('a duration must be a string');
   }
-  const match = /^(?:(\d+)d)?(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/.exec(text);
+  const match = /^(?:(\d+)d)?(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/i.exec(text);
   if (text === '' || !match) {
     throw new RangeError(`not a duration: "${text}"`);
   }
