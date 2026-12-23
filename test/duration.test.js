@@ -31,3 +31,8 @@ test('formats seconds as hours and minutes', () => {
 test('leaves out units that are zero', () => {
   assert.equal(formatDuration(3605), '1h5s');
 });
+
+// spec: DUR-007
+test('formats zero as zero seconds', () => {
+  assert.equal(formatDuration(0), '0s');
+});
