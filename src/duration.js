@@ -1,20 +1,25 @@
-const UNIT_SECONDS = { h: 3600, m: 60, s: 1 };
-const UNITS = ['h', 'm', 's'];
+const UNIT_SECONDS = { d: 86400, h: 3600, m: 60, s: 1 };
+const UNITS = ['d', 'h', 'm', 's'];
 
 /**
  * Parse a duration such as "1h30m" into a number of seconds.
- * Units are h, m and s. Each may appear once, in that order.
+ * Units are d, h, m and s. Each may appear once, in that order.
  */
 export function parseDuration(text) {
   if (typeof text !== 'string') {
     throw new TypeError('a duration must be a string');
   }
-  const match = /^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/.exec(text);
+  const match = /^(?:(\d+)d)?(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/.exec(text);
   if (text === '' || !match) {
     throw new RangeError(`not a duration: "${text}"`);
   }
-  const [, h = '0', m = '0', s = '0'] = match;
-  return Number(h) * UNIT_SECONDS.h + Number(m) * UNIT_SECONDS.m + Number(s) * UNIT_SECONDS.s;
+  const [, d = '0', h = '0', m = '0', s = '0'] = match;
+  return (
+    Number(d) * UNIT_SECONDS.d +
+    Number(h) * UNIT_SECONDS.h +
+    Number(m) * UNIT_SECONDS.m +
+    Number(s) * UNIT_SECONDS.s
+  );
 }
 
 /**
